@@ -1,0 +1,39 @@
+app = "chamaa-api"
+primary_region = "iad"
+
+[build]
+  image = "ghcr.io/chamaa-p/ece1779:latest"
+
+[env]
+  NODE_ENV = "production"
+  PORT     = "3000"
+
+[[services]]
+  internal_port = 3000
+  protocol      = "tcp"
+
+  [[services.ports]]
+    handlers = ["http"]
+    port     = 80
+    force_https = true
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port     = 443
+
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+    type       = "connections"
+
+  [[services.tcp_checks]]
+    interval    = "15s"
+    timeout     = "2s"
+    grace_period = "5s"
+
+  [[services.http_checks]]
+    interval    = "15s"
+    timeout     = "2s"
+    grace_period = "10s"
+    method      = "get"
+    path        = "/api/health"

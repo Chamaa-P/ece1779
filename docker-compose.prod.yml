@@ -1,0 +1,14 @@
+version: "3.9"
+
+# Production overrides – apply with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  api:
+    volumes: []          # no source mounts in production
+    restart: always
+    environment:
+      NODE_ENV: production
+
+  db:
+    restart: always
