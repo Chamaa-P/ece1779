@@ -97,7 +97,10 @@ services:
       - app-network
     environment:
       GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD_FILE: /run/secrets/grafana_password
       GF_USERS_ALLOW_SIGN_UP: "false"
+    secrets:
+      - grafana_password
     volumes:
       - grafana_data:/var/lib/grafana
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
@@ -110,4 +113,6 @@ secrets:
   db_password:
     external: true
   jwt_secret:
+    external: true
+  grafana_password:
     external: true
